@@ -134,7 +134,8 @@ export class InfoPanelComponent implements OnChanges, OnDestroy {
     return `${name} — ${label} air quality (AQI ${d.avgAqi}).${pol}${trend}`;
   }
 
-  aqiLabel(aqi: number): string {
+  aqiLabel(aqi: number | null | undefined): string {
+    if (aqi == null) return 'No data';
     if (aqi <= 50) return 'Good';
     if (aqi <= 100) return 'Moderate';
     if (aqi <= 150) return 'Sensitive Groups';
@@ -143,7 +144,8 @@ export class InfoPanelComponent implements OnChanges, OnDestroy {
     return 'Hazardous';
   }
 
-  aqiColor(aqi: number): string {
+  aqiColor(aqi: number | null | undefined): string {
+    if (aqi == null) return '#636e72';
     if (aqi <= 50) return '#00b894';
     if (aqi <= 100) return '#fdcb6e';
     if (aqi <= 150) return '#e17055';
@@ -165,7 +167,9 @@ export class InfoPanelComponent implements OnChanges, OnDestroy {
   }
 
   get advisory() {
-    const a = this.detail?.avgAqi ?? 0;
+    const a = this.detail?.avgAqi;
+    // Never treat a missing reading as clean air.
+    if (a == null) return { adults: 'No data', sensitive: 'No data', children: 'No data', mask: 'No data', maskCol: '#636e72' };
     if (a <= 50) return { adults: 'All day', sensitive: 'All day', children: 'All day', mask: 'Not needed', maskCol: '#00b894' };
     if (a <= 100) return { adults: 'All day', sensitive: 'Limit prolonged', children: 'Limit prolonged', mask: 'Optional', maskCol: '#fdcb6e' };
     if (a <= 150) return { adults: 'Limit prolonged', sensitive: 'Avoid outdoors', children: 'Avoid outdoors', mask: 'Recommended', maskCol: '#e17055' };
@@ -174,7 +178,8 @@ export class InfoPanelComponent implements OnChanges, OnDestroy {
   }
 
   get whatToDo(): string[] {
-    const a = this.detail?.avgAqi ?? 0;
+    const a = this.detail?.avgAqi;
+    if (a == null) return ['Check a local source'];
     if (a <= 50) return ['Outdoor exercise', 'Open windows', 'Ventilate'];
     if (a <= 100) return ['Reduce intensity', 'Close windows', 'Purifier ON'];
     if (a <= 150) return ['Limit outdoor time', 'Wear mask', 'Purifier MAX'];

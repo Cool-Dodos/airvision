@@ -51,7 +51,7 @@
         <h1 class="country-name">{{ detail.countryName }}</h1>
         <div class="city-name" *ngIf="detail.city">{{ detail.city }}</div>
         <div class="aqi-block">
-          <span class="aqi-number">{{ detail.avgAqi }}</span>
+          <span class="aqi-number">{{ detail.avgAqi ?? '--' }}</span>
           <div class="aqi-info">
             <span class="aqi-status">{{ aqiLabel(detail.avgAqi!) }}</span>
             <span class="aqi-sub" *ngIf="detail.dominentpol">{{ detail.dominentpol.toUpperCase() }}</span>

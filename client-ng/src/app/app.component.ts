@@ -176,7 +176,7 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   getMask(aqi: number | null): string {
-    if (!aqi) return 'Not needed';
+    if (!aqi) return 'No data';
     if (aqi <= 100) return 'Optional';
     if (aqi <= 150) return 'Recommended';
     if (aqi <= 200) return 'Required';
