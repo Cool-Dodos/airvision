@@ -40,7 +40,8 @@ router.get('/country/:code', async (req, res) => {
     if (!base) {
       const live = await fetchSingleCountry(code);
       if (!live) return res.status(503).json({ error: 'No station data available for this country' });
-      base = { source: 'live', code, countryName: entry.name, ...live };
+      // Live fetches return `aqi`; snapshots and the client use `avgAqi`.
+      base = { source: 'live', code, countryName: entry.name, ...live, avgAqi: live.avgAqi ?? live.aqi };
     }
 
     const trend      = await getTrend(code);
